@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>富邦新快樂旅綜+ 六大海外旅行不便險條款整理</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+
+  :root {
+    --ink: #1a1a2e;
+    --paper: #f7f5f0;
+    --accent: #c0392b;
+    --accent2: #2980b9;
+    --green: #27ae60;
+    --orange: #e67e22;
+    --muted: #7f8c8d;
+    --border: #d5d0c8;
+    --card: #ffffff;
+    --tag-yes: #eafaf1;
+    --tag-no: #fdedec;
+    --tag-doc: #eaf2f8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.8;
+    font-size: 15px;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #fff;
+    padding: 60px 24px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle at 30% 70%, rgba(192,57,43,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 30%, rgba(41,128,185,0.1) 0%, transparent 50%);
+    animation: drift 20s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(-30px, 20px) rotate(3deg); }
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  .hero h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .hero h1 span { color: #e74c3c; }
+  .hero .subtitle {
+    font-size: 15px;
+    opacity: 0.7;
+    font-weight: 300;
+    letter-spacing: 1px;
+  }
+  .hero .version {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 6px 20px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 100px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    opacity: 0.6;
+  }
+
+  /* Nav */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(247,245,240,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 16px;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+  }
+  .nav a {
+    display: inline-block;
+    padding: 14px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .nav a:hover, .nav a:focus {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* Main */
+  .main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* Section */
+  .section {
+    margin-bottom: 56px;
+    scroll-margin-top: 60px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .section-num {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .section-title small {
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    font-family: 'Noto Sans TC', sans-serif;
+    margin-top: 2px;
+  }
+
+  /* Cards */
+  .card-group {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border-left: 4px solid transparent;
+  }
+  .card.yes { border-left-color: var(--green); }
+  .card.no { border-left-color: var(--accent); }
+  .card.doc { border-left-color: var(--accent2); }
+
+  .card-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+  .card.yes .card-label { background: var(--tag-yes); color: #1e8449; }
+  .card.no .card-label { background: var(--tag-no); color: #c0392b; }
+  .card.doc .card-label { background: var(--tag-doc); color: #2471a3; }
+
+  .card-label .icon { font-size: 14px; }
+
+  .card p, .card li {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #333;
+  }
+  .card ul {
+    padding-left: 20px;
+    margin-top: 6px;
+  }
+  .card li {
+    margin-bottom: 4px;
+  }
+  .card li::marker {
+    color: var(--muted);
+  }
+
+  .note-box {
+    background: #fef9e7;
+    border: 1px solid #f9e79f;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: #7d6608;
+    margin-top: 12px;
+    line-height: 1.7;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    line-height: 1.8;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .hero { padding: 40px 16px 36px; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .section-num { font-size: 28px; }
+    .card { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-content">
+    <h1>六大海外旅行<span>不便險</span>條款整理</h1>
+    <div class="subtitle">富邦產險「新快樂旅綜+」海外逍遙醫療升級版</div>
+    <div class="version">115.04 版</div>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#s0" style="color:var(--orange);font-weight:700;">⚑ 共同事項</a>
+    <a href="#s1">❶ 班機延誤</a>
+    <a href="#s2">❷ 行李延誤</a>
+    <a href="#s3">❸ 行李損失</a>
+    <a href="#s4">❹ 旅行文件損失</a>
+    <a href="#s5">❺ 旅程取消</a>
+    <a href="#s6">❻ 旅程更改</a>
+  </div>
+</nav>
+
+<div class="main">
+
+  <!-- 0. 共同事項 -->
+  <div class="section" id="s0">
+    <div class="section-header">
+      <div class="section-num" style="color:var(--orange);">⚑</div>
+      <div class="section-title">共同不保事項 & 理賠共同文件<small>適用所有六大不便險</small></div>
+    </div>
+    <div class="card-group">
+      <div class="card no">
+        <div class="card-label"><span class="icon">✗</span> 共同不保事項（六項皆適用）</div>
+        <ul>
+          <li>被保險人犯罪行為或故意行為</li>
+          <li>違反政府法令規定，或從事政府禁止之行為</li>
+          <li>被政府機關沒收、扣押或銷毀</li>
+          <li>非以乘客身分搭乘航空器具，或搭乘非經當地政府登記許可之民用飛行客機</li>
+          <li>因原子或核子能裝置所引起之爆炸、灼熱、輻射或污染</li>
+          <li>因戰爭、類似戰爭行為、外敵入侵、內戰、叛亂、革命、軍事反叛、恐怖主義行為（但條款另有約定者除外）</li>
+          <li>被保險人參加軍事行動</li>
+        </ul>
+      </div>
+      <div class="card doc">
+        <div class="card-label"><span class="icon">📄</span> 理賠共同文件（每次申請皆須備齊）</div>
+        <ul>
+          <li><strong>理賠申請書</strong></li>
+        </ul>
+        <p style="margin-top:10px; font-size:13px; color:#555;">以下為「旅程取消」及「旅程更改」額外共用的文件：</p>
+        <ul>
+          <li>旅行契約或購票證明 / 旅館預約證明 / 票券購買證明</li>
+          <li>損失費用單據正本</li>
+          <li>預繳費用無法退款之證明文件（如退款規定），或以非貨幣形式（如哩程數）補償之證明</li>
+          <li>預定行程之相關證明文件</li>
+        </ul>
+        <div class="note-box">以下各保障的「理賠應備文件」僅列出該項目<strong>專屬的額外文件</strong>，共同文件不再重複列出。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. 班機延誤 -->
+  <div class="section" id="s1">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div class="section-title">班機延誤保險<small>定額給付 — 累進式｜保期內最多給付 2 次事故</small></div>
+    </div>
+    <div class="card-group">
+      <div class="card yes">
+        <div class="card-label"><span class="icon">✓</span> 可以賠的狀況</div>
+        <p>以乘客身分搭乘的<strong>定期航班</strong>發生延誤，實際出發時間比預定出發時間延誤 <strong>4 小時以上</strong>，每滿 4 小時給付一次，每次事故有最高給付上限。</p>
+        <ul>
+          <li><strong>班機延誤：</strong>自預定出發時間起，至實際出發或第一班替代班機出發時止</li>
+          <li><strong>班機取消：</strong>自預定出發時間起，至替代班機實際出發時止</li>
+          <li><strong>班機失接：</strong>前班延誤或取消導致轉機失接，自原預定轉接班機出發起至替代班機出發時止</li>
+        </ul>
+        <div class="note-box">同一事故的延誤、取消、失接可合併計算時間。去程同一機場 / 回程同一機場 / 延誤導致的失接，各視為同一事故僅賠一次。</div>
+      </div>
+      <div class="card no">
+        <div class="card-label"><span class="icon">✗</span> 不能賠的狀況</div>
+        <ul>
+          <li>自己的原因沒搭上班機或錯過轉機</li>
+          <li>投保時氣象機構<strong>已發布海上颱風警報</strong></li>
+          <li>投保時航空公司員工或地勤已取得罷工權、已預告或已發生罷工/工運活動</li>
+          <li>抵達機場時已過登機時間</li>
+          <li>沒搭航空公司提供的第一班替代交通工具（不可抗力除外）</li>
+          <li>自行安排的替代班機目的地不同（僅變更轉機地不算）</li>
+          <li>航空公司破產、清算或債務不履行</li>
+        </ul>
+      </div>
+      <div class="card doc">
+        <div class="card-label"><span class="icon">📄</span> 額外應備文件</div>
+        <ul>
+          <li>機票及登機證（或航空公司出具之搭機證明）</li>
+          <li>航空公司出具載有<strong>班機延誤期間及原因</strong>之證明</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 行李延誤 -->
+  <div class="section" id="s2">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div class="section-title">行李延誤保險<small>定額給付｜延誤 6 小時以上｜保期內最多給付 2 次</small></div>
+    </div>
+    <div class="card-group">
+      <div class="card yes">
+        <div class="card-label"><span class="icon">✓</span> 可以賠的狀況</div>
+        <p>海外旅行期間，隨行託運且持有<strong>託運行李領取單</strong>的個人行李，因公共交通工具業者處理失當，抵達目的地 <strong>6 小時後仍未領到</strong>。</p>
+      </div>
+      <div class="card no">
+        <div class="card-label"><span class="icon">✗</span> 不能賠的狀況</div>
+        <ul>
+          <li>返回<strong>台灣境內機場</strong>的行李延誤</li>
+          <li>返回住居所的行李延誤</li>
+          <li>事先運送或非隨身託運而分開郵寄/運送的物品</li>
+        </ul>
+      </div>
+      <div class="card doc">
+        <div class="card-label"><span class="icon">📄</span> 額外應備文件</div>
+        <ul>
+          <li>公共交通工具業者出具之行李延誤證明</li>
+          <li>延誤達 6 小時以上之證明文件（必要時需提供行李條或托運憑證）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 行李損失 -->
+  <div class="section" id="s3">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div class="section-title">行李損失保險<small>定額給付｜保期內最多給付 2 次</small></div>
+    </div>
+    <div class="card-group">
+      <div class="card yes">
+        <div class="card-label"><span class="icon">✓</span> 可以賠的狀況</div>
+        <p>海外旅行期間，放在行李箱、手提箱或類似容器內的個人物品：</p>
+        <ul>
+          <li>因<strong>竊盜、強盜、搶奪</strong>而毀損或滅失</li>
+          <li>託運行李因業者處理失當而<strong>遺失</strong></li>
+        </ul>
+      </div>
+      <div class="card no">
+        <div class="card-label"><span class="icon">✗</span> 不能賠的狀況</div>
+        <p style="font-weight:500; margin-bottom:6px;">不保物品：</p>
+        <ul>
+          <li>商業用物品、食物、動植物、機動車、船舶、家具、古董、珠寶、行動電話、飾品</li>
+          <li>貨幣、股票、債券、郵票、票據、票證、有價證券及旅行文件</li>
+          <li>文稿、圖畫、帳簿等商業簿冊；違禁品</li>
+          <li>事先運送或分開郵寄的物品；行李箱/手提箱本身；租用設備</li>
+          <li>磁帶磁碟等儲存媒體上的資料；玻璃、瓷器等易碎品；信用卡、金融卡</li>
+        </ul>
+        <p style="font-weight:500; margin-top:12px; margin-bottom:6px;">不保事故：</p>
+        <ul>
+          <li>生鏽發霉、自然耗損、蟲鼠破壞或固有瑕疵</li>
+          <li>自行修理、清潔或變更物品</li>
+          <li>暴動、叛亂、革命或政府反應行為</li>
+          <li>可由業者或旅館補償的損失</li>
+          <li>僅外觀受損不影響功能；容器內液體流失（但流失損及其他物品可賠）</li>
+          <li>未儘速通知業者且未索取書面證明</li>
+          <li>非因竊盜/強盜/搶奪的不明原因遺失</li>
+        </ul>
+      </div>
+      <div class="card doc">
+        <div class="card-label"><span class="icon">📄</span> 額外應備文件</div>
+        <ul>
+          <li>竊盜/強盜/搶奪：<strong>24 小時內</strong>向當地警方報案，取得報案證明</li>
+          <li>託運行李遺失：業者出具之事故與損失證明（必要時需提供行李條或托運憑證）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 旅行文件損失 -->
+  <div class="section" id="s4">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div class="section-title">旅行文件損失保險<small>定額給付｜保期內最多給付 2 次</small></div>
+    </div>
+    <div class="card-group">
+      <div class="card yes">
+        <div class="card-label"><span class="icon">✓</span> 可以賠的狀況</div>
+        <p>海外旅行期間，本次旅程使用的旅行文件（護照、簽證等）被<strong>強盜、搶奪、竊盜或遺失</strong>，且已<strong>重新申辦</strong>該文件。</p>
+      </div>
+      <div class="card no">
+        <div class="card-label"><span class="icon">✗</span> 不能賠的狀況</div>
+        <ul>
+          <li>事故發生後 <strong>24 小時內未向警方報案</strong>並取得報案證明</li>
+        </ul>
+      </div>
+      <div class="card doc">
+        <div class="card-label"><span class="icon">📄</span> 額外應備文件</div>
+        <ul>
+          <li>警方報案證明</li>
+          <li>重新申辦旅行文件之證明（或其他經公司認可之證明文件）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. 旅程取消 -->
+  <div class="section" id="s5">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <div class="section-title">旅程取消保險<small>實支實付｜限出發前 20 日內至出發前</small></div>
+    </div>
+    <div class="card-group">
+      <div class="card yes">
+        <div class="card-label"><span class="icon">✓</span> 可以賠的狀況</div>
+        <p>預定海外旅程開始前 20 日內至出發前，因以下原因取消<strong>全部旅程</strong>，無法取回的預繳團費、交通、住宿及票券費用：</p>
+        <ul>
+          <li>被保險人／配偶／三親等內親屬<strong>死亡或病危</strong></li>
+          <li>須在國內擔任<strong>訴訟證人</strong></li>
+          <li>預定搭乘班次因<strong>罷工</strong>取消或延誤達 24 小時以上</li>
+          <li>預定前往地點發生<strong>暴動、民眾騷擾</strong></li>
+          <li>住居所因火災、洪水、地震、颱風或天災毀損，損失超過 <strong>25 萬元</strong></li>
+        </ul>
+      </div>
+      <div class="card no">
+        <div class="card-label"><span class="icon">✗</span> 不能賠的狀況</div>
+        <ul>
+          <li>可從旅館、交通業者、旅行社取得的退款或非貨幣形式補償（代金、點數、哩程等）</li>
+          <li>旅行社或業者破產、清算或債務不履行</li>
+          <li>投保前已發生的事故</li>
+          <li>投保時員工已取得罷工權、已預告或已宣布罷工</li>
+          <li>事故後怠於通知或未及時通知旅行社/住宿業者</li>
+        </ul>
+      </div>
+      <div class="card doc">
+        <div class="card-label"><span class="icon">📄</span> 額外應備文件（依事故類型）</div>
+        <ul>
+          <li>死亡/病危：死亡證明書或病危通知書 + 關係證明</li>
+          <li>訴訟證人：司法機關通知或傳票</li>
+          <li>罷工：業者出具之事故證明</li>
+          <li>暴動：政府機關出具之事故證明（須註明日期）</li>
+          <li>住居所毀損：保險公司、消防機關、村里長等出具之損失證明（須載金額、地點、時間）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. 旅程更改 -->
+  <div class="section" id="s6">
+    <div class="section-header">
+      <div class="section-num">06</div>
+      <div class="section-title">旅程更改保險<small>實支實付｜最高原預定費用增加 20%</small></div>
+    </div>
+    <div class="card-group">
+      <div class="card yes">
+        <div class="card-label"><span class="icon">✓</span> 可以賠的狀況</div>
+        <p>海外旅行期間，因以下原因必須更改原預定旅程所<strong>增加的交通或住宿費用</strong>：</p>
+        <ul>
+          <li>公共交通工具業者員工或地勤<strong>罷工</strong></li>
+          <li>所處或前往地點發生<strong>戰爭、暴動、民眾騷擾或天災</strong></li>
+          <li>國內配偶或三親等內親屬<strong>死亡或病危</strong></li>
+          <li>旅行文件被<strong>強盜、搶奪、竊盜或遺失</strong></li>
+          <li>搭乘之交通工具發生<strong>沉沒、翻覆、碰撞、出軌、墜落、爆炸、火災</strong></li>
+        </ul>
+        <div class="note-box">增加費用扣除退款後，最高以原預定費用增加 20% 為限。若無原預繳證明，每日交通及住宿合計以 NT$2,000 為上限。</div>
+      </div>
+      <div class="card no">
+        <div class="card-label"><span class="icon">✗</span> 不能賠的狀況</div>
+        <ul>
+          <li>旅行社或業者破產、清算或債務不履行</li>
+          <li>投保前已發生的事故</li>
+          <li>投保時已發布海上颱風警報</li>
+          <li>投保時已取得罷工權、已預告或已宣布罷工</li>
+          <li>事故後怠於通知或未及時通知旅行社/住宿業者</li>
+          <li>沒搭航空公司提供的第一班替代交通工具（不可抗力除外）</li>
+          <li><strong>台灣境內</strong>的住宿及交通費用</li>
+        </ul>
+      </div>
+      <div class="card doc">
+        <div class="card-label"><span class="icon">📄</span> 額外應備文件（依事故類型）</div>
+        <ul>
+          <li>罷工：業者出具之事故證明 + 原行程費用單據</li>
+          <li>戰爭/暴動/天災：政府機關出具之事故證明（須註明日期）+ 原行程費用單據</li>
+          <li>親屬死亡/病危：死亡證明或病危通知書 + 關係證明</li>
+          <li>旅行文件遺失：當地警方出具之證明</li>
+          <li>交通事故：事故證明或其他經公司認可之文件</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  富邦產險「新快樂旅綜+」海外逍遙醫療升級版 ─ 115.04 版<br>
+  本整理僅供參考，實際理賠依保單條款為準<br>
+  富邦產物保險股份有限公司 ｜ 免付費服務專線 0800-009-888
+</div>
+
+</body>
+</html>
